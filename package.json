@@ -2,6 +2,7 @@
   "name": "respirar",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Marcador de ritmo respiratório com precisão de décimos de segundo",
   "scripts": {

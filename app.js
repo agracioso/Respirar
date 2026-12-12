@@ -29,7 +29,7 @@ function saveStore() {
     strokes: $('strokes').value, rest: $('rest').value, rounds: $('rounds').value,
     minutes: $('minutes').value, lead: $('lead').value,
     sound: $('sound').checked, tick: $('tick').checked, vibrate: $('vibrate').checked,
-    volume: $('volume').value,
+    inhaleCue: $('inhaleCue').checked, volume: $('volume').value,
   };
   try { localStorage.setItem(STORE, JSON.stringify(s)); } catch { /* modo privado */ }
 }
@@ -196,12 +196,13 @@ function refresh() {
 
   const plan = buildPlan(pattern, sessionOpts());
   const { cycleDs } = plan.cycle;
-  const unit = plan.fast ? 'golpes/min' : 'respirações/min';
+  const unit = plan.fast && !$('inhaleCue').checked ? 'golpes/min' : 'respirações/min';
+  const each = plan.fast && !$('inhaleCue').checked ? 'golpes' : 'respirações';
   const head = `Ciclo de ${formatDs(cycleDs)} s · ${fmtNum(breathsPerMinute(pattern))} ${unit}`;
   $('rate').textContent = cycleDs === 0
     ? 'Defina ao menos uma fase com duração maior que zero.'
     : rounds
-      ? `${head} · ${plan.rounds} × ${plan.strokes} golpes (${fmtSec(plan.workMs)} cada) · total ≈ ${fmtClock(plan.totalMs)}`
+      ? `${head} · ${plan.rounds} × ${plan.strokes} ${each} (${fmtSec(plan.workMs)} cada) · total ≈ ${fmtClock(plan.totalMs)}`
       : `${head} · ${plan.totalCycles} ciclos ≈ ${fmtClock(plan.totalMs)}`;
   $('startBtn').disabled = cycleDs === 0 && !run;
   $('presetNote').textContent = $('presetSelect').selectedOptions[0]?.dataset.note ?? '';
@@ -233,6 +234,7 @@ function matchPreset() {
 function applyPreset(p) {
   for (const ph of PHASES) pattern[ph.key] = p[ph.key];
   $('exhaleFirst').checked = !!p.exhaleFirst;
+  if (p.inhaleCue !== undefined || p.exhaleFirst) $('inhaleCue').checked = !!p.inhaleCue;
   const s = p.session;
   if (!s) return;
   $('mode').value = s.mode;
@@ -251,7 +253,7 @@ function ensureAudio() {
   audio = new Ctx();
   return audio;
 }
-const TONES = { inhale: 660, holdIn: 550, exhale: 440, holdOut: 370, rest: 330, end: 523, tick: 1200, stroke: 900 };
+const TONES = { inhale: 660, holdIn: 550, exhale: 440, holdOut: 370, rest: 330, end: 523, tick: 1200, stroke: 900, strokeIn: 600 };
 // maxDur: o som nunca invade a fase seguinte (fases de 0,1 s recebem um clique de poucos ms).
 function beep(atSec, key, maxDur = 1) {
   if (!audio) return;
@@ -259,11 +261,12 @@ function beep(atSec, key, maxDur = 1) {
   if (vol <= 0) return;
   const o = audio.createOscillator();
   const g = audio.createGain();
-  const short = key === 'tick' || key === 'stroke';
-  const base = key === 'tick' ? 0.03 : key === 'stroke' ? 0.025 : key === 'end' ? 0.6 : 0.18;
+  const click = key === 'stroke' || key === 'strokeIn';
+  const short = key === 'tick' || click;
+  const base = key === 'tick' ? 0.03 : click ? 0.025 : key === 'end' ? 0.6 : 0.18;
   const dur = Math.max(0.012, Math.min(base, maxDur));
-  const peak = (key === 'tick' ? 0.15 : key === 'stroke' ? 0.35 : 0.5) * vol;
-  o.type = key === 'stroke' ? 'triangle' : 'sine';
+  const peak = (key === 'tick' ? 0.15 : click ? 0.35 : 0.5) * vol;
+  o.type = click ? 'triangle' : 'sine';
   o.frequency.setValueAtTime(TONES[key] ?? 500, atSec);
   if (key === 'inhale') o.frequency.linearRampToValueAtTime(TONES.inhale * 1.12, atSec + dur);
   if (key === 'exhale') o.frequency.linearRampToValueAtTime(TONES.exhale * 0.88, atSec + dur);
@@ -296,9 +299,11 @@ function scheduleAudio(elapsedMs) {
       const k = b.phase.key;
       const maxDur = b.phase.ds ? b.phase.ds * 0.06 : 1; // até 60% da fase
       if (plan.fast && k !== 'rest' && k !== 'end') {
-        // Ritmo rápido: um clique curto só no golpe (expiração ou, sem expiração, no início do ciclo)
+        // Ritmo rápido: clique curto no golpe (expiração ou, sem expiração, no início do ciclo).
+        // Com a opção ligada (Bhastrika), a inspiração ganha um clique mais grave.
         const strokeKey = plan.cycle.phases.some((p) => p.key === 'exhale') ? 'exhale' : plan.cycle.phases[0].key;
         if (k === strokeKey) beep(at, 'stroke', maxDur);
+        else if (k === 'inhale' && $('inhaleCue').checked) beep(at, 'strokeIn', maxDur);
       } else {
         beep(at, k, maxDur);
       }
@@ -338,7 +343,8 @@ async function start() {
   const leadMs = Math.max(0, Math.min(10, parseInt($('lead').value, 10) || 0)) * 1000;
   // Começa 0,1 s no futuro para que o primeiro som seja agendado antes da hora, não atrasado.
   const startAt = -(leadMs + 100);
-  run = { plan, leadMs, pausedAt: null, scheduledTo: startAt, lastPhase: null };
+  const word = plan.fast && !$('inhaleCue').checked ? 'golpe' : 'respiração';
+  run = { plan, leadMs, word, pausedAt: null, scheduledTo: startAt, lastPhase: null };
   drawRing(plan.cycle);
   anchor(startAt);
   scheduleAudio(startAt);
@@ -401,7 +407,7 @@ function metaText(st) {
     const r = `Rodada ${st.round + 1} de ${plan.rounds}`;
     return st.phase.key === 'rest'
       ? `${r} · recuperação · ${clock}`
-      : `${r} · golpe ${st.stroke + 1} de ${plan.strokes} · ${clock}`;
+      : `${r} · ${run.word} ${st.stroke + 1} de ${plan.strokes} · ${clock}`;
   }
   return `Ciclo ${st.cycleIndex + 1} de ${plan.totalCycles} · ${clock}`;
 }
@@ -421,7 +427,7 @@ function frame() {
     stage.classList.add('idle');
     moveHand(0);
     $('meta').textContent = plan.mode === 'rounds'
-      ? `${plan.rounds} rodadas de ${plan.strokes} golpes · ${fmtClock(plan.totalMs)}`
+      ? `${plan.rounds} rodadas de ${plan.strokes} ${run.word === 'golpe' ? 'golpes' : 'respirações'} · ${fmtClock(plan.totalMs)}`
       : `${plan.totalCycles} ciclos · ${fmtClock(plan.totalMs)}`;
     requestAnimationFrame(frame);
     return;
@@ -455,7 +461,7 @@ function frame() {
     // (WCAG 2.3.1). O anel e o marcador continuam mostrando cada fase.
     orb.style.setProperty('--phase-color', 'var(--inhale)');
     orb.style.transform = `scale(${0.82 + 0.08 * lungLevel(st)})`;
-    $('phaseLabel').textContent = 'Golpes';
+    $('phaseLabel').textContent = run.word === 'golpe' ? 'Golpes' : 'Respirações';
     $('count').textContent = String((st.stroke ?? st.cycleIndex) + 1);
   } else {
     orb.style.setProperty('--phase-color', `var(${COLORS[key]})`);
@@ -507,7 +513,7 @@ function init() {
     if (saved.rounds) $('rounds').value = saved.rounds;
   }
   if (saved.lead !== undefined) $('lead').value = saved.lead;
-  for (const k of ['sound', 'tick', 'vibrate']) if (saved[k] !== undefined) $(k).checked = saved[k];
+  for (const k of ['sound', 'tick', 'vibrate', 'inhaleCue']) if (saved[k] !== undefined) $(k).checked = saved[k];
   if (saved.volume !== undefined) $('volume').value = saved.volume;
   if (!('vibrate' in navigator)) $('vibrate').closest('label').hidden = true;
 
@@ -524,7 +530,7 @@ function init() {
     $('presetSelect').value = matchPreset() ?? '';
     refresh();
   });
-  for (const id of ['mode', 'strokes', 'rest', 'rounds', 'minutes', 'lead', 'sound', 'tick', 'vibrate', 'volume']) {
+  for (const id of ['mode', 'strokes', 'rest', 'rounds', 'minutes', 'lead', 'sound', 'tick', 'vibrate', 'inhaleCue', 'volume']) {
     $(id).addEventListener('change', refresh);
   }
   $('startBtn').addEventListener('click', start);
@@ -540,7 +546,7 @@ function init() {
     const session = o.mode === 'rounds'
       ? { mode: 'rounds', strokes: o.strokes, restDs: o.restDs, rounds: o.rounds }
       : { mode: 'time', minutes: o.minutes };
-    customs.push({ id, name, exhaleFirst: o.exhaleFirst, session,
+    customs.push({ id, name, exhaleFirst: o.exhaleFirst, inhaleCue: $('inhaleCue').checked, session,
       ...Object.fromEntries(PHASES.map((p) => [p.key, pattern[p.key]])) });
     $('customName').value = '';
     renderPresets();

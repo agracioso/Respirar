@@ -19,9 +19,9 @@ Visual no Design System AGDHO v2.
 ## Funcionalidades
 
 - **Anel dividido nas fases ativas**, cada arco proporcional à duração da fase, com um marcador que percorre o anel; fases com 0,0 s somem do anel.
-- **Kapalabhati**: opção de começar o ciclo pela expiração; sessão **em rodadas** (golpes por rodada, recuperação, número de rodadas); contagem de golpes no lugar da contagem regressiva; clique curto de 25 ms em cada golpe.
+- **Kapalabhati e Bhastrika**: opção de marcar com clique também a inspiração (no Bhastrika ela é ativa); opção de começar o ciclo pela expiração; sessão **em rodadas** (golpes por rodada, recuperação, número de rodadas); contagem de golpes no lugar da contagem regressiva; clique curto de 25 ms em cada golpe.
 - Quatro fases com ajuste por digitação (`5,5` ou `5.5`), por botões de ±0,1 s e ±1 s ou pelas setas do teclado (Shift = ±1 s).
-- Predefinições: Kapalabhati 0,1 · 0,2 (200 golpes/min); Kapalabhati iniciante 0,2 · 0,8 (60/min); coerência 5,5 · 5,5; quadrada 4 · 4 · 4 · 4; 4 · 7 · 8; expiração alongada 4 · 6; ressonante 6 rpm.
+- Predefinições: Kapalabhati 0,1 · 0,2 (200 golpes/min); Kapalabhati iniciante 0,2 · 0,8 (60/min); Bhastrika 0,3 · 0,3 (100 respirações/min); Bhastrika iniciante 0,6 · 0,6 (50/min); coerência 5,5 · 5,5; quadrada 4 · 4 · 4 · 4; 4 · 7 · 8; expiração alongada 4 · 6; ressonante 6 rpm.
 - Ritmos personalizados salvos no navegador.
 - Duração da sessão em minutos, com contagem inicial.
 - Sons distintos por fase, tique opcional a cada segundo e vibração no celular.
@@ -59,10 +59,14 @@ npm test
 
 ## Aviso
 
-Prática de bem-estar, não tratamento médico. O Kapalabhati é tradicionalmente contraindicado na gravidez, na hipertensão, em doenças cardíacas, na epilepsia, em hérnias e após cirurgia abdominal recente. Interrompa se sentir tontura, falta de ar ou desconforto. Retenções longas não devem ser praticadas na água, dirigindo, na gravidez ou com problemas cardíacos sem orientação profissional.
+Prática de bem-estar, não tratamento médico. Kapalabhati e Bhastrika são tradicionalmente contraindicados na gravidez, na hipertensão, em doenças cardíacas, na epilepsia, em hérnias e após cirurgia abdominal recente. Interrompa se sentir tontura, falta de ar ou desconforto. Retenções longas não devem ser praticadas na água, dirigindo, na gravidez ou com problemas cardíacos sem orientação profissional.
 
 ## Referências
 
 - Lehrer, P. M., & Gevirtz, R. (2014). Heart rate variability biofeedback: how and why does it work? *Frontiers in Psychology*, 5, 756. https://doi.org/10.3389/fpsyg.2014.00756
 - Zaccaro, A. et al. (2018). How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing. *Frontiers in Human Neuroscience*, 12, 353. https://doi.org/10.3389/fnhum.2018.00353
 - MDN: agendamento preciso com Web Audio. https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Advanced_techniques
+
+## Licença
+
+O código está sob a [licença MIT](LICENSE): qualquer pessoa pode usar, copiar, modificar e redistribuir, desde que mantenha o aviso de copyright e a licença. O nome AGDHO e sua identidade visual (cores, tipografia e marca) não fazem parte da licença.

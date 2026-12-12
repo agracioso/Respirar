@@ -139,7 +139,16 @@ input[type=range] { width: 100%; max-width: 320px; accent-color: var(--purple); 
 #shareBtn { margin-top: 16px; }
 
 .ag-footer p { margin: 0 0 12px; }
-.ag-footer .keys { font-size: 12px; }
+.ag-footer a { color: var(--on-dark-2); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--touch); }
+.ag-footer a:hover { color: var(--orange); }
+.foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap;
+  padding-bottom: 28px; border-bottom: 1px solid var(--divider-dark); }
+.foot-brand { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--on-dark); }
+.foot-tag { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-3); }
+.foot-links { display: flex; gap: 32px; flex-wrap: wrap; }
+.foot-care { padding: 28px 0; border-bottom: 1px solid var(--divider-dark); color: var(--on-dark-2); }
+.foot-title { font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--orange); }
+.foot-bottom { padding-top: 20px; font-size: 12px; }
 kbd { font-family: inherit; font-size: 12px; border: 1px solid var(--divider-dark); border-radius: 4px; padding: 0 6px; color: var(--on-dark-2); }
 
 /* Durante a sessão, as configurações ficam travadas */

@@ -57,7 +57,7 @@
       </select>
       <div class="row" id="roundsRow">
         <div>
-          <label class="field" for="strokes">Golpes por rodada</label>
+          <label class="field" for="strokes">Golpes ou respirações por rodada</label>
           <input id="strokes" class="ag-form-input num" type="number" min="1" max="2000" step="1" value="30" inputmode="numeric">
         </div>
         <div>
@@ -84,6 +84,7 @@
       <div class="toggles">
         <label><input type="checkbox" id="sound" checked> Som na troca de fase</label>
         <label><input type="checkbox" id="tick"> Tique a cada segundo</label>
+        <label><input type="checkbox" id="inhaleCue"> Em ritmos rápidos, marcar também a inspiração (Bhastrika)</label>
         <label><input type="checkbox" id="vibrate"> Vibrar (celular)</label>
       </div>
       <label class="field" for="volume">Volume</label>
@@ -104,10 +105,27 @@
 
   <footer class="ag-footer">
     <div class="wrap">
-      <p>Prática de bem-estar, não tratamento médico. Interrompa se sentir tontura, falta de ar ou desconforto.
-        Retenções longas não devem ser praticadas na água, dirigindo, na gravidez ou com problemas cardíacos sem orientação profissional.</p>
-      <p class="keys">Atalhos: <kbd>Espaço</kbd> iniciar ou pausar, <kbd>Esc</kbd> parar, <kbd>F</kbd> tela cheia</p>
-      <p class="keys">AGDHO · Desenvolvimento Humano e Organizacional</p>
+      <div class="foot-top">
+        <div>
+          <p class="foot-brand">AGDHO</p>
+          <p class="foot-tag">Desenvolvimento Humano e Organizacional</p>
+        </div>
+        <nav class="foot-links" aria-label="Sobre o projeto">
+          <a href="https://github.com/agracioso/Respirar">Código-fonte</a>
+          <a href="https://github.com/agracioso/Respirar/blob/main/LICENSE">Licença MIT</a>
+        </nav>
+      </div>
+
+      <div class="foot-care">
+        <p class="foot-title">Cuidados na prática</p>
+        <p>Prática de bem-estar, não tratamento médico. Pare se sentir tontura, formigamento, falta de ar ou desconforto, e volte à respiração natural.</p>
+        <p>Não pratique retenções longas, Kapalabhati ou Bhastrika na água, dirigindo ou em pé sem apoio. Kapalabhati e Bhastrika são contraindicados na gravidez, em hipertensão, doenças cardíacas, epilepsia, hérnias e após cirurgia abdominal recente. Nesses casos, busque orientação profissional antes de praticar.</p>
+      </div>
+
+      <div class="foot-bottom">
+        <p>© 2026 Alexandre Gracioso. Código aberto sob licença MIT. O nome e a identidade visual AGDHO não fazem parte da licença.</p>
+        <p>Atalhos: <kbd>Espaço</kbd> iniciar ou pausar, <kbd>Esc</kbd> parar, <kbd>F</kbd> tela cheia.</p>
+      </div>
     </div>
   </footer>
   <script type="module" src="app.js"></script>

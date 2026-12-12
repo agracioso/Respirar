@@ -371,8 +371,8 @@ function init() {
     });
     const url = `${location.origin}${location.pathname}#${q}`;
     try { await navigator.clipboard.writeText(url); $('shareBtn').textContent = 'Link copiado'; }
-    catch { prompt('Copie o link:', url); }
-    setTimeout(() => { $('shareBtn').textContent = 'Copiar link com este ritmo'; }, 2000);
+    catch { $('shareBtn').textContent = `Copie: ${url}`; }
+    setTimeout(() => { $('shareBtn').textContent = 'Copiar link com este ritmo →'; }, 6000);
   });
 
   document.addEventListener('keydown', (e) => {

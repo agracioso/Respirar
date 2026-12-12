@@ -65,6 +65,35 @@ Prática de bem-estar, não tratamento médico. Kapalabhati e Bhastrika são tra
 
 - Lehrer, P. M., & Gevirtz, R. (2014). Heart rate variability biofeedback: how and why does it work? *Frontiers in Psychology*, 5, 756. https://doi.org/10.3389/fpsyg.2014.00756
 - Zaccaro, A. et al. (2018). How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing. *Frontiers in Human Neuroscience*, 12, 353. https://doi.org/10.3389/fnhum.2018.00353
+- Laborde, S. et al. (2022). Effects of voluntary slow breathing on heart rate and heart rate variability: a systematic review and a meta-analysis. *Neuroscience & Biobehavioral Reviews*, 138, 104711. https://doi.org/10.1016/j.neubiorev.2022.104711
+- Balban, M. Y. et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. *Cell Reports Medicine*, 4(1), 100895. https://doi.org/10.1016/j.xcrm.2022.100895
+
+### Kapalabhati (respiração yogue de alta frequência)
+
+- Telles, S., Raghuraj, P., Arankalle, D., & Naveen, K. V. (2008). Immediate effect of high-frequency yoga breathing on attention. *Indian Journal of Medical Sciences*, 62(1), 20–22. https://doi.org/10.4103/0019-5359.38919
+- Telles, S., Singh, N., & Balkrishna, A. (2011). Heart rate variability changes during high frequency yoga breathing and breath awareness. *BioPsychoSocial Medicine*, 5, 4. https://doi.org/10.1186/1751-0759-5-4
+- Telles, S., Singh, N., & Balkrishna, A. (2012). Finger dexterity and visual discrimination following two yoga breathing practices. *International Journal of Yoga*, 5(1), 37–41. https://doi.org/10.4103/0973-6131.91710
+- Pradhan, B. (2013). Effect of kapalabhati on performance of six-letter cancellation and digit letter substitution task in adults. *International Journal of Yoga*, 6(2), 128–130. https://doi.org/10.4103/0973-6131.113415
+- Telles, S., Singh, N., & Balkrishna, A. (2015). Metabolic and ventilatory changes during and after high-frequency yoga breathing. *Medical Science Monitor Basic Research*, 21, 161–171. https://doi.org/10.12659/MSMBR.894945
+- Bellissimo, G. F. et al. (2020). The effects of fast and slow yoga breathing on cerebral and central hemodynamics. *International Journal of Yoga*, 13(3), 207–212. https://doi.org/10.4103/ijoy.ijoy_98_19
+- Malhotra, V. et al. (2022). Study of immediate neurological and autonomic changes during kapalbhati pranayama in yoga practitioners. *Journal of Family Medicine and Primary Care*, 11(2), 720–727. https://doi.org/10.4103/jfmpc.jfmpc_1662_21
+- Budhi, R. B. et al. (2024). Influence of high-frequency yoga breathing (Kapalabhati) on states changes in gamma oscillation. *International Journal of Yoga*. https://doi.org/10.4103/ijoy.ijoy_5_24
+
+### Bhastrika (respiração de fole)
+
+- Pramanik, T. et al. (2009). Immediate effect of slow pace Bhastrika pranayama on blood pressure and heart rate. *Journal of Alternative and Complementary Medicine*, 15(3), 293–295. https://doi.org/10.1089/acm.2008.0440
+- Mondal, J., Balakrishnan, R., & Krishnamurthy, M. N. (2015). Regulation of autonomic functions following two high frequency yogic breathing techniques (kapalabhati e bhastrika). *CELLMED*. https://doi.org/10.5667/tang.2014.0015
+- Nivethitha, L., Mooventhan, A., & Manjunath, N. K. (2016). Effects of various prāṇāyāma on cardiovascular and autonomic variables. *Ancient Science of Life*, 36(2), 72–77. https://doi.org/10.4103/asl.asl_178_16
+- Nivethitha, L. et al. (2021). Evaluation of cardiovascular functions during the practice of different types of yogic breathing techniques. *International Journal of Yoga*, 14(2), 158–162. https://doi.org/10.4103/ijoy.ijoy_61_20
+
+### 4-7-8
+
+- Vierra, J., Boonla, O., & Prasertsri, P. (2022). Effects of sleep deprivation and 4-7-8 breathing control on heart rate variability, blood pressure, blood glucose, and endothelial function in healthy young adults. *Physiological Reports*, 10(13), e15389. https://doi.org/10.14814/phy2.15389
+
+Todas as referências acima foram conferidas no Crossref (DOI e título). Volume e páginas devem ser confirmados no artigo antes de uso em material impresso.
+
+### Técnica
+
 - MDN: agendamento preciso com Web Audio. https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Advanced_techniques
 
 ## Licença

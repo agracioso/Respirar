@@ -20,7 +20,7 @@
 
   <section class="ag-dark stage idle" id="stage" aria-live="polite">
     <div class="orb-wrap">
-      <div class="orb-guide" aria-hidden="true"></div>
+      <svg class="ring" id="ring" viewBox="0 0 100 100" aria-hidden="true"></svg>
       <div class="orb" id="orb" aria-hidden="true"></div>
       <div class="readout"><div class="count" id="count">–</div></div>
     </div>
@@ -44,11 +44,33 @@
       <p class="note" id="presetNote"></p>
 
       <div class="phases" id="phaseInputs"></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="exhaleFirst"> Começar pela expiração (Kapalabhati, Bhastrika)</label>
+      </div>
       <p class="rate" id="rate"></p>
 
       <p class="ag-eyebrow">02 · Sessão</p>
-      <div class="row">
+      <label class="field" for="mode">Estrutura</label>
+      <select id="mode" class="ag-form-select">
+        <option value="time">Contínua, por tempo</option>
+        <option value="rounds">Em rodadas, com recuperação</option>
+      </select>
+      <div class="row" id="roundsRow">
         <div>
+          <label class="field" for="strokes">Golpes por rodada</label>
+          <input id="strokes" class="ag-form-input num" type="number" min="1" max="2000" step="1" value="30" inputmode="numeric">
+        </div>
+        <div>
+          <label class="field" for="rest">Recuperação (s)</label>
+          <input id="rest" class="ag-form-input num" type="text" value="30,0" inputmode="decimal">
+        </div>
+        <div>
+          <label class="field" for="rounds">Rodadas</label>
+          <input id="rounds" class="ag-form-input num" type="number" min="1" max="50" step="1" value="3" inputmode="numeric">
+        </div>
+      </div>
+      <div class="row">
+        <div id="minutesBox">
           <label class="field" for="minutes">Duração (min)</label>
           <input id="minutes" class="ag-form-input num" type="number" min="0.5" max="120" step="0.5" value="5" inputmode="decimal">
         </div>

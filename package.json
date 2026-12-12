@@ -1,0 +1,11 @@
+{
+  "name": "respirar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Marcador de ritmo respiratório com precisão de décimos de segundo",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8000"
+  }
+}

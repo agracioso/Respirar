@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Marcador de ritmo respiratório com precisão de décimos de segundo.">
+  <meta name="theme-color" content="#272727">
+  <title>Respirar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="intro">
+    <p class="ag-eyebrow">AGDHO · Práticas respiratórias</p>
+    <h1 class="ag-h3">Respirar, <em>no seu ritmo, ao décimo de segundo</em></h1>
+  </header>
+
+  <section class="ag-dark stage idle" id="stage" aria-live="polite">
+    <div class="orb-wrap">
+      <div class="orb-guide" aria-hidden="true"></div>
+      <div class="orb" id="orb" aria-hidden="true"></div>
+      <div class="readout"><div class="count" id="count">–</div></div>
+    </div>
+    <div class="phase" id="phaseLabel">Pronto</div>
+    <div class="meta" id="meta">&nbsp;</div>
+    <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+
+    <div class="controls">
+      <button id="startBtn" class="ag-btn ag-btn-primary">Iniciar</button>
+      <button id="pauseBtn" class="ag-btn ag-btn-ghost" disabled>Pausar</button>
+      <button id="stopBtn" class="ag-btn ag-btn-ghost" disabled>Parar</button>
+      <button id="fullBtn" class="ag-btn ag-btn-ghost" title="Modo projeção">Tela cheia</button>
+    </div>
+  </section>
+
+  <section class="ag-section ag-section--white settings" id="settings">
+    <div class="wrap">
+      <p class="ag-eyebrow">01 · Ritmo</p>
+      <label class="field" for="presetSelect">Predefinição</label>
+      <select id="presetSelect" class="ag-form-select"></select>
+      <p class="note" id="presetNote"></p>
+
+      <div class="phases" id="phaseInputs"></div>
+      <p class="rate" id="rate"></p>
+
+      <p class="ag-eyebrow">02 · Sessão</p>
+      <div class="row">
+        <div>
+          <label class="field" for="minutes">Duração (min)</label>
+          <input id="minutes" class="ag-form-input num" type="number" min="0.5" max="120" step="0.5" value="5" inputmode="decimal">
+        </div>
+        <div>
+          <label class="field" for="lead">Contagem inicial (s)</label>
+          <input id="lead" class="ag-form-input num" type="number" min="0" max="10" step="1" value="3" inputmode="numeric">
+        </div>
+      </div>
+
+      <p class="ag-eyebrow">03 · Sinais</p>
+      <div class="toggles">
+        <label><input type="checkbox" id="sound" checked> Som na troca de fase</label>
+        <label><input type="checkbox" id="tick"> Tique a cada segundo</label>
+        <label><input type="checkbox" id="vibrate"> Vibrar (celular)</label>
+      </div>
+      <label class="field" for="volume">Volume</label>
+      <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5">
+
+      <p class="ag-eyebrow">04 · Meus ritmos</p>
+      <div class="row">
+        <div class="grow">
+          <label class="field" for="customName">Nome do ritmo</label>
+          <input id="customName" class="ag-form-input" type="text" maxlength="40" placeholder="Ex.: Coerência 5,4">
+        </div>
+        <button id="saveCustom" class="ag-btn ag-btn-primary">Salvar ritmo atual</button>
+        <button id="deleteCustom" class="ag-btn ag-btn-ghost">Excluir selecionado</button>
+      </div>
+      <button id="shareBtn" class="ag-btn ag-btn-ghost">Copiar link com este ritmo →</button>
+    </div>
+  </section>
+
+  <footer class="ag-footer">
+    <div class="wrap">
+      <p>Prática de bem-estar, não tratamento médico. Interrompa se sentir tontura, falta de ar ou desconforto.
+        Retenções longas não devem ser praticadas na água, dirigindo, na gravidez ou com problemas cardíacos sem orientação profissional.</p>
+      <p class="keys">Atalhos: <kbd>Espaço</kbd> iniciar ou pausar, <kbd>Esc</kbd> parar, <kbd>F</kbd> tela cheia</p>
+      <p class="keys">AGDHO · Desenvolvimento Humano e Organizacional</p>
+    </div>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
